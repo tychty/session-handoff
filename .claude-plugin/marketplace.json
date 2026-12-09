@@ -1,0 +1,16 @@
+{
+  "name": "session-handoff",
+  "description": "Continue Claude Code work on another machine.",
+  "owner": {
+    "name": "tychty",
+    "url": "https://github.com/tychty"
+  },
+  "plugins": [
+    {
+      "name": "session-handoff",
+      "source": "./",
+      "description": "Continue work on another machine: save the working state to a wip branch and the conversation to a private Claude artifact.",
+      "version": "0.1.0"
+    }
+  ]
+}

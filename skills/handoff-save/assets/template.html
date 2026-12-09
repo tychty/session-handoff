@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="A handoff note written at the end of a coding session so the work can be continued in a new session. It lists the goal, the current state, decisions, open questions and pointers, under a short header with the repository and branch. A plain black-on-white memo.">
+<style>
+/* VOICE: a plain working memo, calm and exact
+   IDEA: the note a developer leaves on the desk for the next shift
+   PICTURE: the header table with repo, branch and code state
+   COLOUR and TYPE: black on white, one grey; IBM Plex Sans and Plex Mono
+   LAYOUT: one 70-character column, header table first, sections below */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#999);--rule:light-dark(#ddd,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:46rem;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
+.status{color:var(--mute);margin:0 0 24px}
+table{border-collapse:collapse;width:100%;margin-bottom:32px}
+th,td{text-align:left;padding:6px 12px 6px 0;border-top:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;white-space:nowrap;width:9em}
+h2{font-size:20px;margin:32px 0 8px;padding-top:12px;border-top:2px solid var(--ink)}
+code,pre{font:14px/1.5 "IBM Plex Mono",ui-monospace,monospace}
+code{overflow-wrap:anywhere}pre{overflow-x:auto;background:light-dark(#f4f4f4,#1c1c1c);padding:12px}
+@media(max-width:600px){th{width:7em}}
+</style>
+</head>
+<body>
+<main>
+<h1>{{TITLE}}</h1>
+<p class="status" id="status">Saved {{SAVED_AT}} · not picked up yet</p>
+<table>
+<tr><th>Repository</th><td>{{REPO}}</td></tr>
+<tr><th>Branch</th><td><code>{{BRANCH}}</code></td></tr>
+<tr><th>HEAD</th><td><code>{{HEAD}}</code> {{HEAD_SUBJECT}}</td></tr>
+<tr><th>Uncommitted</th><td>{{UNCOMMITTED}}</td></tr>
+<tr><th>Latest wip</th><td><code>{{LATEST_WIP}}</code></td></tr>
+</table>
+{{BODY}}
+</main>
+</body>
+</html>
