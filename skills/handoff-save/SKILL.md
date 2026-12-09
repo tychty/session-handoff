@@ -3,7 +3,7 @@ name: handoff-save
 description: Write a handoff document for the current conversation and publish it as a private Claude artifact, so the work can be continued in a fresh session on another machine. Started by the user only.
 argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
-allowed-tools: Bash(git rev-parse:*) Bash(git status:*) Bash(git ls-remote:*) Bash(git log:*) Bash(date:*) Write mcp__claude-artifacts__publish_files mcp__claude-artifacts__publish_version mcp__claude-artifacts__guide
+allowed-tools: Bash(git rev-parse:*) Bash(git status:*) Bash(git ls-remote:*) Bash(git log:*) Bash(date:*) mcp__claude-artifacts__publish_version mcp__claude-artifacts__guide
 ---
 
 # Handoff save
@@ -55,11 +55,11 @@ in every value, and render the document's sections as HTML (`<h2>`, `<p>`, `<ul>
 - Title: `handoff · <repo> · <branch> · <yyyy-mm-dd hh:mm>` (local time, from `date "+%Y-%m-%d %H:%M"`).
   Without git: `handoff · <repo> · <yyyy-mm-dd hh:mm>`. `handoff-resume` finds documents by this
   prefix, so keep the format exactly.
-- Write the page to the OS temp directory (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows), never into
-  the workspace, and publish it as a **new** artifact with `publish_files` (`as: index.html`), title
-  as above and icon `handoff`. If that tool is missing or refuses, use `publish_version` with the
-  same content. If the artifact server asks for its guide to be read before the first publish of a
-  session, read it.
+- Publish it as a **new** artifact with `publish_version`: the whole page as `content`, the title
+  above, icon `handoff`, no slug. Don't write the page to a file first — nothing goes into the
+  workspace, and a file-based publish refuses files outside the folders the session may read, which
+  the OS temp directory usually is. If the artifact server asks for its guide to be read before the
+  first publish of a session, read it.
 - New artifacts are private to the user; do not share them.
 
 ## 4. Report

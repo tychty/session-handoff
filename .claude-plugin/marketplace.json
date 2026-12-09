@@ -10,7 +10,7 @@
       "name": "session-handoff",
       "source": "./",
       "description": "Continue work on another machine: save the working state to a wip branch and the conversation to a private Claude artifact.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }
