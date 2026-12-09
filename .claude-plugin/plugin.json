@@ -1,6 +1,6 @@
 {
   "name": "session-handoff",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Continue work on another machine: git wip / git wip-restore save and restore the working state on a temporary branch; handoff-save / handoff-resume carry the conversation over as a private Claude artifact.",
   "author": {
     "name": "tychty",

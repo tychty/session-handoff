@@ -17,8 +17,10 @@ is the user's call (`git wip-restore` on the wip branch), so mention it, don't d
 - **repo**: the top-level folder name of the current git repository (`git rev-parse --show-toplevel`,
   last path part); outside git, the current folder's name. If the user named a repo, branch or date,
   use that.
-- List artifacts with `list_artifacts`, query `handoff · <repo>`. Keep titles that start exactly with
-  `handoff · <repo> ·` — the prefix `handoff (picked up)` marks documents already taken.
+- List artifacts with `list_artifacts`, query `handoff` — not the full prefix: a picked-up title,
+  `handoff (picked up) · <repo> · …`, does not contain `handoff · <repo>`. Filter the titles yourself:
+  new documents start exactly with `handoff · <repo> ·`; `handoff (picked up) · <repo> ·` marks
+  documents already taken.
 - None: say so, list any `handoff (picked up) · <repo> · …` titles in case the user wants an old one,
   and stop.
 - One, or one clearly newest: take it. Several saved within the same day (often one per conversation
